@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Sun May 03 12:57:25 GMT-05:00 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-019d-eefc-ea63-00000dbe50a0 
+on database directory /home/dechrist/.unicenta/unicentaopos-database with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@5bc2b487 
+Loaded from file:/home/dechrist/Descargas/unicenta-opos-5.0/target/lib/derby-10.14.2.0.jar
+java.vendor=Amazon.com Inc.
+java.runtime.version=25.0.1+9-LTS
+user.dir=/home/dechrist/Descargas/unicenta-opos-5.0/target
+os.name=Linux
+os.arch=amd64
+os.version=6.12.69+deb13-amd64
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

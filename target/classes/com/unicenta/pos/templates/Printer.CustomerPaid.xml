@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    uniCenta oPOS - Touch friendly Point Of Sale
+    Copyright (c) 2009-2024 uniCenta.
+-->
+<output>
+    <display>
+        <line>
+            <text align="left" length="10">Pagado:</text>
+            <text align="right" length="10">${ticket.printTotalPaid()}</text>
+        </line>
+    #foreach ($paymentline in $ticket.payments)
+    #if ($paymentline.name == "cash" && $paymentline.getChange() > 0.001)
+        <line>
+            <text align="left" length="10">Cambio:</text>
+            <text align="right" length="10">${paymentline.printChange()}</text>
+        </line>
+    #end
+    #end
+        <line>
+            <text align="center" length="20">Gracias por su compra</text>
+        </line>
+    </display>
+    <ticket>
+        <image>Printer.Ticket.Logo</image>
+        <line></line>
+        <line>
+            <text align="left" length="15">Recibo:</text>
+            <text>${ticket.printId()}</text>
+        </line>
+        <line>
+            <text align="left" length="15">Fecha:</text>
+            <text>${ticket.printDate()}</text>
+        </line>
+
+        #if ($ticket.getCustomer())
+            <line>
+                <text align="left" length="15">Cuenta Nro.:</text>
+                <text>${ticket.getCustomer().printTaxid()}</text>
+            </line>
+            <line>
+                <text align="left" length="15">Cliente:</text>
+                <text>${ticket.getCustomer().printName()}</text>
+            </line>
+        #end
+
+        <line></line>
+        <line size="1">
+            <text align ="left" length="32" bold="true">Total Pagado</text>
+            <text align ="right" length="10" bold="true">${ticket.printTotalPaid()}</text>
+        </line>
+        <line>
+            <text align ="left" length="32" bold="true">Saldo Cuenta</text>
+            <text align ="right" length="10" bold="true">${customer.printCurDebt()}</text>
+        </line>
+        <line></line>
+
+    #foreach ($paymentline in $ticket.payments)
+        #if ($paymentline.name == "cash")
+            <line>
+                <text bold="true">Efectivo</text>
+            </line>
+            <line>
+                <text align="left" length="22">Entregado:</text>
+                <text align ="right" length="20">${paymentline.printPaid()}</text>
+            </line>
+            #if ($paymentline.getChange() > 0.001)
+            <line>
+                <text align="left" length="22" bold="true">Cambio:</text>
+                <text align ="right" length="20" bold="true">${paymentline.printChange()}</text>
+            </line>
+            #end
+        #end
+
+        #if ($paymentline.name == "ccard")
+            <line></line>
+            <line>
+                <text bold="true">Tarjeta</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "cheque")
+            <line></line>
+            <line>
+                <text bold="true">Cheque</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "bank")
+            <line></line>
+            <line>
+                <text bold="true">Consignación / Banco</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "voucherin")
+            <line></line>
+            <line>
+                <text bold="true">Vale</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+    #end
+
+        <line></line>
+        <line>
+            <text align="left" length="15">Cajero:</text>
+            <text>${ticket.printUser()}</text>
+        </line>
+        <line></line>
+        <line>
+            <text align="center" length="42">Gracias por su compra</text>
+        </line>
+    </ticket>
+
+    #foreach ($paymentline in $ticket.payments)
+        #if ($paymentline.name == "cash")
+            <opendrawer/>
+        #end
+        #if ($paymentline.name == "cashrefund")
+            <opendrawer/>
+        #end
+    #end
+</output>
